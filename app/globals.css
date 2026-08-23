@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: #F5F7FA;
+  color: #14161F;
+  font-family: var(--font-body);
+  font-feature-settings: 'cv05' 1, 'ss01' 1;
+}
+
+/* Section labels: the tender's own numbering vocabulary, set in mono. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Evidence reads as an extract from the source, not as app chrome. */
+.evidence {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+::selection { background: #F5B335; color: #14161F; }
+
+*:focus-visible {
+  outline: 2px solid #14161F;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.hazard-mark {
+  transform: rotate(45deg);
+  border-radius: 4px;
+}
+.hazard-mark > * { transform: rotate(-45deg); }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: riseIn .32s cubic-bezier(.2,.7,.3,1) both; }
+
+.scrollbar-slim::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-slim::-webkit-scrollbar-thumb { background: #C9D0DB; border-radius: 4px; }
+.scrollbar-slim::-webkit-scrollbar-track { background: transparent; }
